@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Por qué jamás votaría por Abelardo · Esteban Zambrano</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rojo-deep:#7A1C0A;--rojo:#C8401D;--rojo-mid:#E05C35;--rojo-pale:#F0997B;
+  --blanco:#F9F8FF;--oro:#d4a843;--oro-claro:#f0d68a;--oro-deep:#a67c1a;
+  --azul:#0F52BA;--azul-pale:#B0C4DE;
+  --verde:#1D9E75;--purp:#534AB7;
+  --bg:#0d0404;--card-bg:rgba(30,8,4,0.88);--muted:rgba(240,153,123,0.55);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--blanco);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;
+  background:radial-gradient(ellipse 60% 50% at 15% 20%,rgba(200,64,29,0.18) 0%,transparent 65%),
+    radial-gradient(ellipse 50% 60% at 85% 80%,rgba(212,168,67,0.08) 0%,transparent 65%),
+    radial-gradient(ellipse 40% 40% at 50% 50%,rgba(122,28,10,0.1) 0%,transparent 70%);
+  pointer-events:none;z-index:0}
+.app{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:1.5rem 1rem 0}
+.header{display:flex;flex-direction:column;align-items:center;margin-bottom:1.5rem;animation:fadeDown .65s ease both}
+.marca{font-family:'Playfair Display',serif;font-size:12px;font-weight:700;letter-spacing:3.5px;text-transform:uppercase;color:var(--oro);margin-bottom:8px;opacity:.85}
+.logo-img{height:72px;width:auto;object-fit:contain;filter:drop-shadow(0 0 18px rgba(200,64,29,.3));margin-bottom:10px}
+.wa-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;background:rgba(37,211,102,.10);border:1px solid rgba(37,211,102,.28);padding:4px 14px;border-radius:30px}
+.wa-pill a{color:#25D366;font-weight:700;text-decoration:none}
+.wa-pill a .wa-label{color:#fff;font-weight:500}
+.hero{text-align:center;margin-bottom:1.5rem;animation:fadeDown .65s ease .08s both}
+.hero-eyebrow{font-size:9px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--rojo-pale);margin-bottom:8px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,5vw,2.3rem);font-weight:900;line-height:1.1;margin-bottom:6px}
+.hero h1 em{font-style:italic;color:var(--rojo-mid)}
+.hero-sub{font-family:'Playfair Display',serif;font-style:italic;font-size:.9rem;color:var(--azul-pale);line-height:1.5}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:1.4rem;animation:fadeUp .7s ease .12s both}
+.metric{background:rgba(30,8,4,0.7);border:1px solid rgba(200,64,29,0.2);border-radius:10px;padding:10px 6px;text-align:center}
+.metric .num{font-size:20px;font-weight:600;color:var(--rojo-pale)}
+.metric .lbl{font-size:9px;color:var(--muted);margin-top:2px;line-height:1.3}
+.narrativa{background:rgba(200,64,29,0.07);border:1px solid rgba(200,64,29,0.2);border-radius:14px;padding:16px 18px;margin-bottom:1.5rem;animation:fadeUp .7s ease .18s both}
+.narrativa p{font-family:'Playfair Display',serif;font-style:italic;font-size:13px;color:var(--azul-pale);line-height:1.7;text-align:center}
+.tabs-wrap{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:1rem;animation:fadeIn .8s ease .15s both}
+.tab-btn{font-size:10px;font-weight:500;padding:5px 10px;border-radius:20px;border:1px solid rgba(200,64,29,0.25);background:rgba(30,8,4,0.5);color:var(--muted);cursor:pointer;transition:all .15s;white-space:nowrap;line-height:1.3}
+.tab-btn.active{color:var(--blanco);border-color:rgba(200,64,29,0.6);background:rgba(200,64,29,0.15)}
+.tab-btn:hover:not(.active){border-color:rgba(200,64,29,0.4);color:var(--rojo-pale)}
+.panel{display:none}
+.panel.visible{display:block;animation:fadeUp .4s ease both}
+.aud-header{border-radius:14px;padding:14px 16px;margin-bottom:1rem;border:1px solid}
+.aud-eyebrow{font-size:9px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:5px}
+.aud-title{font-size:14px;font-weight:500;color:var(--blanco);margin-bottom:6px;line-height:1.35}
+.aud-herida{font-size:12px;line-height:1.6;margin-bottom:8px;color:rgba(240,153,123,0.85)}
+.hitos{display:flex;flex-direction:column;gap:8px;margin-bottom:1rem}
+.hito{background:var(--card-bg);border:1px solid rgba(200,64,29,0.12);border-radius:12px;overflow:hidden;backdrop-filter:blur(8px)}
+.hito-head{display:flex;align-items:flex-start;gap:10px;padding:11px 14px 8px}
+.hito-badge{width:28px;height:28px;min-width:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;margin-top:1px;flex-shrink:0}
+.hito-meta .hito-titulo{font-size:12.5px;font-weight:500;color:var(--blanco);line-height:1.35;margin-bottom:2px}
+.hito-meta .hito-anio{font-size:10px;color:var(--muted)}
+.hito-body{padding:0 14px 12px 52px}
+.hito-relato{font-size:11.5px;color:var(--muted);line-height:1.6;margin-bottom:8px}
+.hito-guion{font-size:12px;font-weight:500;line-height:1.6;padding:9px 12px;border-left:2.5px solid;border-radius:0 7px 7px 0;margin-bottom:8px}
+.hito-preg{font-size:11px;padding:7px 10px;border-radius:8px;border:1px solid;line-height:1.5}
+.hito-preg strong{font-size:9px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;display:block;margin-bottom:3px}
+.instruccion{border-radius:10px;padding:12px 14px;border:1px solid;margin-bottom:8px}
+.inst-label{font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:5px}
+.inst-body{font-size:12px;line-height:1.6}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div class="marca">El ArtEZano De La Política</div>
+    <img src="https://i.imgur.com/twSFmew.png" alt="ALPHAS Consulting" class="logo-img">
+    <div class="wa-pill">
+      📱 <a href="https://wa.me/573193864348">
+        <span class="wa-label">WhatsApp</span> 3193864348
+      </a>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-eyebrow">12 Audiencias · Por qué jamás · Abelardo de la Espriella</div>
+    <h1>Por qué Esteban Zambrano<br><em>jamás votaría por Abelardo</em></h1>
+    <p class="hero-sub">«No es odio. Es coherencia. Cada audiencia tiene sus razones propias para rechazar lo que él representa.»</p>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><div class="num">12</div><div class="lbl">audiencias con argumentos propios</div></div>
+    <div class="metric"><div class="num">20</div><div class="lbl">hitos negativos documentados</div></div>
+    <div class="metric"><div class="num">109</div><div class="lbl">denuncias contra periodistas</div></div>
+    <div class="metric"><div class="num">2.300</div><div class="lbl">cuentas bot en su campaña</div></div>
+  </div>
+
+  <div class="narrativa">
+    <p>«No voto por Abelardo de la Espriella porque su trayectoria lo precede: defendió al testaferro de Maduro, al cerebro de DMG, a paramilitares — y hoy se presenta como salvador anticorrupción. Su campaña tiene 2.300 bots. Ha demandado a 109 periodistas. Le hizo zoom a sus genitales en vivo. Esto no es política — es un patrón. Cada colombiano tiene sus propias razones. Aquí están las mías para hablar con cada uno.»</p>
+  </div>
+
+  <div class="tabs-wrap" id="tabs"></div>
+  <div id="panels"></div>
+  <div style="height:48px"></div>
+</div>
+
+<div style="position:fixed;bottom:0;left:0;right:0;text-align:center;padding:8px 24px;background:rgba(13,4,4,0.96);border-top:1px solid rgba(200,64,29,0.15);backdrop-filter:blur(10px);z-index:49;">
+  <p style="font-size:10px;color:rgba(240,153,123,0.4);letter-spacing:0.3px;line-height:1.5;">
+    © 2026 Esteban Zambrano · Licenciada bajo <strong style="color:rgba(240,153,123,0.6)">CC BY-ND 4.0</strong> · No se permite modificar ni eliminar este aviso ni el logotipo original.
+  </p>
+</div>
+
+<script>
+const AUD = [
+  {
+    id:"victimas",label:"🕊️ Víctimas",
+    dark:"#7A1C0A",bg:"rgba(122,28,10,0.12)",border:"rgba(200,64,29,0.35)",guionBorder:"#C8401D",badgeBg:"rgba(200,64,29,0.2)",badgeColor:"#F0997B",pregBg:"rgba(200,64,29,0.08)",pregBorder:"rgba(200,64,29,0.25)",instrBg:"rgba(200,64,29,0.06)",instrBorder:"rgba(200,64,29,0.2)",
+    titulo:"Personas víctimas del conflicto y la violencia",
+    herida:"Han sufrido el paramilitarismo en carne propia. Ver a alguien que defendió a Salvatore Mancuso presentarse como candidato al cambio es una bofetada.",
+    hitos:[
+      {num:"⚠️",anio:"Carrera profesional",titulo:"Defendió a Salvatore Mancuso y figuras de la parapolítica",
+       relato:"De la Espriella construyó su reputación y fortuna defendiendo a figuras ligadas al paramilitarismo y estructuras criminales que dejaron miles de víctimas en Colombia.",
+       guion:"Las víctimas del paramilitarismo merecen un presidente que nunca estuvo del lado de sus victimarios. Abelardo estuvo — y cobró por eso.",
+       pregunta:"¿Cómo le explicaría a una víctima del paramilitarismo que el abogado de sus victimarios ahora quiere gobernarla?"},
+      {num:"⚠️",anio:"Historial profesional",titulo:"Defendió a David Murcia Guzmán (DMG) — miles de ahorradores en la ruina",
+       relato:"Fue el abogado del cerebro de DMG, la pirámide financiera más grande de Colombia, que dejó en la miseria a miles de personas humildes que confiaron sus ahorros.",
+       guion:"Mientras familias humildes perdían sus ahorros, Abelardo cobraba por defender al que los engañó. Eso define de qué lado ha estado siempre.",
+       pregunta:"¿Usted o alguien que conoce perdió dinero en DMG? ¿Qué sentiría sabiendo que el abogado de ese fraude hoy quiere ser presidente?"},
+      {num:"⚠️",anio:"Campaña 2026",titulo:"Acusa al gobierno de querer asesinarlo sin presentar pruebas",
+       relato:"Afirmó públicamente que el gobierno de Petro está contratando a un francotirador para eliminarlo, generando pánico sin presentar ninguna evidencia a la Fiscalía.",
+       guion:"Hablar de atentados sin pruebas es una estrategia de victimización electoral. Trivializa el miedo real de quienes sí han sido amenazados en este país.",
+       pregunta:"¿Usted cree que alguien que usa el lenguaje de la amenaza como táctica política respeta a las víctimas reales de violencia?"},
+    ]
+  },
+  {
+    id:"periodistas",label:"📰 Prensa libre",
+    dark:"#082567",bg:"rgba(8,37,103,0.12)",border:"rgba(15,82,186,0.35)",guionBorder:"#0F52BA",badgeBg:"rgba(15,82,186,0.2)",badgeColor:"#B0C4DE",pregBg:"rgba(15,82,186,0.08)",pregBorder:"rgba(15,82,186,0.25)",instrBg:"rgba(15,82,186,0.06)",instrBorder:"rgba(15,82,186,0.2)",
+    titulo:"Periodistas, comunicadores y defensores de la prensa libre",
+    herida:"Colombia ya es uno de los países más peligrosos para ejercer el periodismo. Un candidato que usa el sistema judicial para silenciar críticos representa una amenaza directa a su trabajo.",
+    hitos:[
+      {num:"📋",anio:"2008–2019",titulo:"109 denuncias por injuria y calumnia contra periodistas",
+       relato:"Entre 2008 y 2019 De la Espriella presentó 109 denuncias por injuria y calumnia, la mayoría archivadas por la Fiscalía. Documentado por La Silla Vacía.",
+       guion:"109 denuncias no son defensa personal — es un patrón de acoso judicial diseñado para que el periodismo salga más caro que el silencio.",
+       pregunta:"¿Cuántas redacciones pequeñas en Colombia pueden aguantar 109 procesos judiciales antes de autocensurarse?"},
+      {num:"🔇",anio:"Patrón documentado",titulo:"La FLIP y la SIP denunciaron su estrategia de silenciamiento",
+       relato:"La Fundación para la Libertad de Prensa (FLIP) y la Sociedad Interamericana de Prensa (SIP) documentaron que sus acciones legales buscan inducir autocensura, no reparar daños reales.",
+       guion:"Cuando organismos internacionales de prensa te señalan como amenaza, no eres el candidato de la libertad — eres exactamente lo contrario.",
+       pregunta:"¿Puede haber democracia real con un presidente que usa los juzgados para callar a los periodistas?"},
+      {num:"⚖️",anio:"2026",titulo:"Demandó a la columnista Ana Bejarano por un artículo con fuentes verificables",
+       relato:"Interpuso acciones judiciales contra Ana Bejarano por un texto basado en reportes previos y fuentes, en lo que críticos califican como intimidación a la opinión crítica.",
+       guion:"Si no puede aguantar una columna con fuentes, ¿cómo aguantará cuatro años de escrutinio como presidente?",
+       pregunta:"¿Qué clase de mandatario demanda columnistas en lugar de responder con argumentos?"},
+    ]
+  },
+  {
+    id:"mujeres",label:"👩 Mujeres",
+    dark:"#993556",bg:"rgba(153,53,86,0.12)",border:"rgba(212,83,126,0.35)",guionBorder:"#D4537E",badgeBg:"rgba(153,53,86,0.2)",badgeColor:"#ED93B1",pregBg:"rgba(153,53,86,0.08)",pregBorder:"rgba(153,53,86,0.25)",instrBg:"rgba(153,53,86,0.06)",instrBorder:"rgba(153,53,86,0.2)",
+    titulo:"Mujeres — trabajadoras, madres y ciudadanas",
+    herida:"Han luchado toda la vida por ser tomadas en serio en espacios públicos y políticos. Ver a un candidato presidencial usarlas como objeto de sus chistes los hace retroceder décadas.",
+    hitos:[
+      {num:"🚫",anio:"Entrevista pública",titulo:"Le pidió a la periodista Laura Rodríguez hacer \"zoom\" a sus genitales en cámara",
+       relato:"En vivo le pidió a una periodista que hiciera zoom a una fotografía de su entrepierna en su celular, añadiendo «mi amor» y «no seas tímida».",
+       guion:"Eso no fue un tropiezo. Fue una demostración pública de lo que piensa de las mujeres que lo entrevistan: objetos de su ego, no profesionales que merecen respeto.",
+       pregunta:"¿Usted confiaría el gobierno de Colombia a alguien que trató así a una periodista en vivo?"},
+      {num:"😤",anio:"Declaración posterior",titulo:"Dijo que ganó votos femeninos por el tamaño de sus genitales",
+       relato:"Lejos de disculparse con convicción, afirmó que ese episodio le sumó votos del electorado femenino, normalizando un discurso cosificador.",
+       guion:"Cree que las mujeres votan con el cuerpo de él. Eso nos dice todo sobre cómo toma decisiones que las afectan: sin considerarlas sujetos políticos.",
+       pregunta:"¿Qué políticas públicas para mujeres esperaría de alguien que piensa que ellas votan por esas razones?"},
+      {num:"📊",anio:"Análisis de campaña",titulo:"Usa la masculinidad sexualizada como estrategia electoral consciente",
+       relato:"Analistas como Alejandra Ortiz Molano señalan que presenta al feminismo y la igualdad de género como amenazas, usando la provocación sexual como arma política.",
+       guion:"No es torpeza — es estrategia. Polarizar a las mujeres le sirve electoralmente. Eso lo hace más peligroso, no menos.",
+       pregunta:"¿Colombia puede avanzar en igualdad con un presidente para quien el feminismo es el enemigo?"},
+    ]
+  },
+  {
+    id:"jovenes",label:"🎓 Jóvenes",
+    dark:"#534AB7",bg:"rgba(83,74,183,0.12)",border:"rgba(127,119,221,0.35)",guionBorder:"#7F77DD",badgeBg:"rgba(83,74,183,0.2)",badgeColor:"#AFA9EC",pregBg:"rgba(83,74,183,0.08)",pregBorder:"rgba(83,74,183,0.25)",instrBg:"rgba(83,74,183,0.06)",instrBorder:"rgba(83,74,183,0.2)",
+    titulo:"Jóvenes entre 18 y 30 años — primera y segunda vez votando",
+    herida:"Están hartos de que la política sea un espectáculo. Buscan coherencia, futuro real. Abelardo es exactamente el tipo de político que les promete ruptura pero es producto del mismo sistema.",
+    hitos:[
+      {num:"🤖",anio:"Investigación La Silla Vacía",titulo:"2.300 cuentas bot — 1 de cada 10 comentarios en sus publicaciones es falso",
+       relato:"Una investigación encontró 2.300 cuentas organizadas en 22 comunidades anómalas, con patrones robóticos: mismo mensaje hasta 42 veces con los mismos errores tipográficos.",
+       guion:"Construyó su popularidad en redes con bots. Los jóvenes que lo apoyaron creyeron en un fenómeno que en parte fue fabricado. Eso no es revolución — es marketing de engaño.",
+       pregunta:"¿Cuántos de los comentarios que te hicieron creer que él era diferente fueron escritos por una máquina?"},
+      {num:"❓",anio:"Carrera política",titulo:"Cero experiencia gobernando — nunca administró nada público",
+       relato:"Su experiencia se limita a litigar y opinar. Nunca gobernó una ciudad, nunca manejó un presupuesto estatal, nunca dirigió una política pública.",
+       guion:"Prometerte cambio alguien que nunca ha gestionado nada público es como contratar al que más grita para construir el puente. El ruido no hace obras.",
+       pregunta:"¿Tú contratarías a alguien sin experiencia real para el trabajo más difícil del país?"},
+      {num:"📱",anio:"Campaña 2026",titulo:"Sus bots atacan violentamente a rivales — incluyendo a Iván Cepeda",
+       relato:"La misma red de cuentas falsas no solo lo promueve a él, sino que ataca con violencia digital a sus oponentes, incluyendo a Paloma Valencia e Iván Cepeda.",
+       guion:"Mientras el gobierno del Cambio formó a 983.000 jóvenes en IA y habilidades digitales, él usa la tecnología para fabricar odio. Esa es su visión del futuro digital.",
+       pregunta:"¿Quieres un presidente que use la tecnología para dividir o para construir?"},
+    ]
+  },
+  {
+    id:"anticorrupcion",label:"🔍 Anticorrupción",
+    dark:"#0F6E56",bg:"rgba(15,110,86,0.12)",border:"rgba(93,202,165,0.35)",guionBorder:"#1D9E75",badgeBg:"rgba(15,110,86,0.2)",badgeColor:"#5DCAA5",pregBg:"rgba(15,110,86,0.08)",pregBorder:"rgba(15,110,86,0.25)",instrBg:"rgba(15,110,86,0.06)",instrBorder:"rgba(15,110,86,0.2)",
+    titulo:"Ciudadanos que priorizan combatir la corrupción",
+    herida:"Están cansados de la hipocresía. Candidatos que gritan contra la corrupción mientras su historial dice lo contrario. Abelardo es el caso más claro de ese patrón.",
+    hitos:[
+      {num:"🌐",anio:"Caso documentado",titulo:"Fue abogado de Álex Saab — testaferro del régimen de Maduro",
+       relato:"Defendió a Álex Saab, señalado internacionalmente como pieza clave del entramado de corrupción del chavismo, y lo llamó públicamente «amigo personal» con «profundo aprecio».",
+       guion:"Llama corrupto a Maduro todos los días en campaña. Defendió y quiso al hombre que mueve el dinero de Maduro. No puedes combatir lo que financiaste.",
+       pregunta:"¿Cómo puede alguien combatir la corrupción chavista cuando su carrera la financió?"},
+      {num:"💰",anio:"Carrera profesional",titulo:"Su riqueza se construyó defendiendo poder criminal — no creando valor",
+       relato:"Su fortuna viene de cobrar a quienes acumularon poder ilegal: paramilitares, pirámides financieras, testaferros de dictaduras. No es un exitoso empresario — es el abogado del poder oscuro.",
+       guion:"En Colombia hay un dicho: dime a quién defiendes y te diré quién eres. Él defendió a los que más daño le han hecho a este país.",
+       pregunta:"¿Usted confiaría en alguien para cuidar la plata de todos si su negocio fue defender a los que la robaron?"},
+      {num:"🎭",anio:"Discurso de campaña",titulo:"Difunde el \"Petrouribismo\" — una narrativa de división sin evidencia",
+       relato:"Su círculo promueve la supuesta alianza entre el petrismo y el uribismo para crear caos en la oposición. Una estrategia de desinformación documentada como inorgánica.",
+       guion:"Cuando no tienes propuesta real, fabricas el enemigo. El «Petrouribismo» es su coartada para no hablar de sus propios vínculos oscuros.",
+       pregunta:"¿Por qué un candidato que habla tanto de los vínculos ajenos nunca habla de los propios?"},
+    ]
+  },
+  {
+    id:"campesinos",label:"🌾 Campesinos",
+    dark:"#3B6D11",bg:"rgba(59,109,17,0.12)",border:"rgba(151,196,89,0.35)",guionBorder:"#639922",badgeBg:"rgba(59,109,17,0.2)",badgeColor:"#97C459",pregBg:"rgba(59,109,17,0.08)",pregBorder:"rgba(59,109,17,0.25)",instrBg:"rgba(59,109,17,0.06)",instrBorder:"rgba(59,109,17,0.2)",
+    titulo:"Campesinos, pequeños agricultores y comunidades rurales",
+    herida:"Saben quiénes fueron los abogados del paramilitarismo que desplazó a sus familias. Abelardo no es un desconocido en esos territorios — es el que cobró por los que los desplazaron.",
+    hitos:[
+      {num:"🚜",anio:"Carrera documentada",titulo:"Defendió a estructuras que desplazaron comunidades rurales",
+       relato:"Su historial de defensa a figuras vinculadas al paramilitarismo incluye a actores que operaron en regiones rurales donde el despojo de tierras fue sistemático.",
+       guion:"Mientras este gobierno formalizó 2 millones de hectáreas para campesinos, el abogado de los que las robaron quiere presidir Colombia. Ese es el contraste.",
+       pregunta:"¿Qué reforma agraria puede hacer el abogado de quienes despojaron la tierra?"},
+      {num:"🌱",anio:"Propuesta de gobierno",titulo:"Sin programa rural verificable — solo promesas sin base en gestión pública",
+       relato:"A diferencia de candidatos con trayectoria institucional, Abelardo no tiene un solo precedente de gestión en territorios rurales ni política agraria ejecutada.",
+       guion:"El campo colombiano creció 8% con este gobierno — el mejor dato en 46 años. ¿Por qué arriesgar eso con alguien que nunca ha gestionado una hectárea de política pública?",
+       pregunta:"¿Usted contrataría a alguien sin experiencia para cuidar lo que su familia cultivó toda la vida?"},
+      {num:"🏔️",anio:"Postura ambiental",titulo:"Sin posición clara sobre protección de territorios y ecosistemas",
+       relato:"Mientras el gobierno del Cambio protegió 483.000 km² de Amazonía de la minería, Abelardo no tiene postura definida sobre la explotación de territorios rurales y biodiversos.",
+       guion:"Las comunidades que cuidan la tierra necesitan a alguien que la proteja — no al abogado de los que la explotan.",
+       pregunta:"¿Qué futuro tiene el campo colombiano con alguien que nunca lo defendió?"},
+    ]
+  },
+  {
+    id:"trabajadores",label:"🔧 Trabajadores",
+    dark:"#7A4010",bg:"rgba(122,64,16,0.12)",border:"rgba(220,130,60,0.35)",guionBorder:"#DC823C",badgeBg:"rgba(122,64,16,0.2)",badgeColor:"#E8A87C",pregBg:"rgba(122,64,16,0.08)",pregBorder:"rgba(122,64,16,0.25)",instrBg:"rgba(122,64,16,0.06)",instrBorder:"rgba(122,64,16,0.2)",
+    titulo:"Trabajadores, empleados y obreros",
+    herida:"Después de años de logros laborales concretos — salario mínimo a $2 millones, desempleo al 9,2% más bajo del siglo — no pueden darse el lujo de un gobierno sin experiencia real.",
+    hitos:[
+      {num:"💼",anio:"Sin precedente",titulo:"Nunca ha defendido derechos laborales — solo defendió poderosos",
+       relato:"Su carrera de abogado se construyó defendiendo a acusados de crímenes económicos y paramilitares. No hay un solo caso en su historial de defensa de trabajadores o derechos laborales.",
+       guion:"Este gobierno consiguió jornada nocturna desde las 7 pm y recargos dominicales al 100%. ¿Quién crees que haría eso alguien cuya carrera estuvo siempre del lado del empleador criminal?",
+       pregunta:"¿Cuándo fue la última vez que Abelardo de la Espriella defendió a un trabajador sin plata?"},
+      {num:"📉",anio:"Riesgo real",titulo:"Sin programa económico verificable ni experiencia en política fiscal",
+       relato:"Con el desempleo en el mínimo histórico de 9,2% y 793.000 colombianos saliendo de la pobreza, entregar el gobierno a alguien sin plan ni experiencia es apostar con el bienestar de millones.",
+       guion:"Los trabajadores colombianos ganaron $2 millones de salario mínimo. Eso no se regala — fue una decisión política. ¿Qué decisión tomaría alguien cuya vida entera fue cobrar a criminales?",
+       pregunta:"¿Usted apostaría los logros laborales de cuatro años a un candidato sin un solo día de gestión pública?"},
+      {num:"🤝",anio:"Alianzas políticas",titulo:"Sus vínculos con poder económico oscuro contradicen cualquier agenda laboral",
+       relato:"Un candidato que construyó su fortuna defendiendo pirámides financieras y testaferros no tiene incentivos estructurales para proteger los derechos de quienes trabajan.",
+       guion:"No se puede defender a DMG y al mismo tiempo ser el candidato del trabajador. Las personas que perdieron sus ahorros en DMG también eran trabajadores.",
+       pregunta:"¿Cuál es la diferencia entre el candidato del establecimiento de siempre y alguien que cobró por defender a sus operadores criminales?"},
+    ]
+  },
+  {
+    id:"salud",label:"🏥 Salud",
+    dark:"#185FA5",bg:"rgba(24,95,165,0.12)",border:"rgba(133,183,235,0.35)",guionBorder:"#378ADD",badgeBg:"rgba(24,95,165,0.2)",badgeColor:"#85B7EB",pregBg:"rgba(24,95,165,0.08)",pregBorder:"rgba(24,95,165,0.25)",instrBg:"rgba(24,95,165,0.06)",instrBorder:"rgba(24,95,165,0.2)",
+    titulo:"Personas enfermas, con discapacidad y sin acceso estable a salud",
+    herida:"Después de ver crecer el presupuesto de salud un 51%, recibir 1.550 ambulancias en todos los municipios y 9 millones de hogares atendidos puerta a puerta, retroceder no es una opción.",
+    hitos:[
+      {num:"💊",anio:"Sin programa",titulo:"Cero propuesta verificable de salud pública — solo retórica",
+       relato:"Mientras este gobierno invirtió $4,4 billones en 1.882 proyectos hospitalarios y $1,37 billones en producción nacional de medicamentos, Abelardo no tiene un solo documento programático en salud.",
+       guion:"1.550 ambulancias llegaron a municipios que nunca las habían tenido. ¿Quién crees que garantiza que sigan llegando: el abogado de DMG o alguien con trayectoria de servicio público real?",
+       pregunta:"¿Usted confiaría la salud de su familia a alguien que nunca ha gestionado un peso público?"},
+      {num:"🏨",anio:"Riesgo institucional",titulo:"Su perfil legal representa riesgo para el sistema hospitalario público",
+       relato:"Un candidato sin experiencia ni compromiso institucional con la salud pública representa el riesgo de desmantelar avances como el San Juan de Dios ($1,6 billones invertidos) o los equipos de salud rurales.",
+       guion:"El San Juan de Dios volvió después de décadas cerrado. 90.000 profesionales van puerta a puerta. Eso no se construye en un día — y sí puede destruirse con un gobierno sin agenda social.",
+       pregunta:"¿Qué garantía tiene usted de que esos logros sobrevivirán a alguien que nunca habló de salud pública antes de candidatizarse?"},
+      {num:"👶",anio:"Logro en riesgo",titulo:"59,7% de reducción en mortalidad infantil por desnutrición — no puede apostarse",
+       relato:"Uno de los logros más silenciosos del Gobierno del Cambio fue reducir en casi 60% la mortalidad infantil por desnutrición. Ninguna propuesta de Abelardo garantiza continuidad de política social.",
+       guion:"Casi 60% menos de niños muriendo de hambre. Eso no es política — es humanidad. ¿Y vamos a apostarlo a alguien cuya única propuesta es su agresividad en cámara?",
+       pregunta:"¿Qué vale más: el espectáculo de un candidato ruidoso o la vida de un niño que no morirá de hambre?"},
+    ]
+  },
+  {
+    id:"indigenas",label:"🌿 Pueblos étnicos",
+    dark:"#854F0B",bg:"rgba(133,79,11,0.12)",border:"rgba(239,159,39,0.35)",guionBorder:"#BA7517",badgeBg:"rgba(133,79,11,0.2)",badgeColor:"#EF9F27",pregBg:"rgba(133,79,11,0.08)",pregBorder:"rgba(133,79,11,0.25)",instrBg:"rgba(133,79,11,0.06)",instrBorder:"rgba(133,79,11,0.2)",
+    titulo:"Pueblos indígenas, afrodescendientes y comunidades étnicas",
+    herida:"Han sido los más golpeados por el paramilitarismo que él defendió jurídicamente. Su historial no es neutral frente a sus territorios — es activamente adversarial.",
+    hitos:[
+      {num:"🌳",anio:"Historial documentado",titulo:"Defendió actores que operaron en territorios étnicos con terror",
+       relato:"Mancuso y otras figuras paramilitar que Abelardo representó operaron sistemáticamente en territorios de comunidades afro e indígenas, donde el desplazamiento fue masivo.",
+       guion:"Los territorios que este gobierno protegió — 483.000 km² de Amazonía, 942.000 hectáreas de Sierra Nevada — fueron amenazados por estructuras que él tuvo el honor de defender legalmente.",
+       pregunta:"¿Cómo puede alguien que cobró por defender a quienes destruyeron comunidades étnicas gobernarlas con respeto?"},
+      {num:"🏛️",anio:"Sin antecedente",titulo:"Ningún antecedente de respeto a consulta previa o derechos étnicos",
+       relato:"Su discurso político no incluye reconocimiento de derechos colectivos, consulta previa ni territorialidad étnica. No es omisión — es una postura.",
+       guion:"Mientras 1.194 bienes arqueológicos volvieron a Colombia y se reconocieron 2,1 millones de hectáreas de territorios campesinos y étnicos, él habla de otra cosa. Siempre de otra cosa.",
+       pregunta:"¿Qué significa para su comunidad que un candidato presidencial nunca haya mencionado sus derechos?"},
+      {num:"🔥",anio:"Campaña 2026",titulo:"Sus bodegas digitales atacan líderes sociales y figuras de los movimientos étnicos",
+       relato:"La red de 2.300 cuentas bot documentada ataca violentamente a figuras progresistas y líderes de movimientos sociales que incluyen voces de comunidades indígenas y afro.",
+       guion:"Si su maquinaria digital ataca a los que defienden tus derechos antes de ganar, imagina lo que hace cuando gobierna.",
+       pregunta:"¿Cuántos líderes de su comunidad han sido atacados digitalmente por cuentas que ahora sabemos son parte de su campaña?"},
+    ]
+  },
+  {
+    id:"empresarios",label:"💼 Empresarios",
+    dark:"#1A3A6E",bg:"rgba(26,58,110,0.12)",border:"rgba(70,130,180,0.35)",guionBorder:"#4682B4",badgeBg:"rgba(26,58,110,0.2)",badgeColor:"#87AECE",pregBg:"rgba(26,58,110,0.08)",pregBorder:"rgba(26,58,110,0.25)",instrBg:"rgba(26,58,110,0.06)",instrBorder:"rgba(26,58,110,0.2)",
+    titulo:"Empresarios, emprendedores y sector privado formal",
+    herida:"Necesitan certeza jurídica, estado de derecho y un gobierno que proteja la inversión legítima. Alguien cuya carrera fue defender dinero ilegal representa el riesgo exactamente opuesto.",
+    hitos:[
+      {num:"📊",anio:"Riesgo reputacional",titulo:"Su pasado con Saab y DMG es incompatible con la certeza jurídica",
+       relato:"Para el sector empresarial formal, un presidente asociado a la defensa de testaferros de regímenes y pirámides financieras genera señales negativas ante inversionistas internacionales.",
+       guion:"Colombia bajó la inflación de alimentos del 25% al 6%. El agro creció 8% — el mejor en 46 años. ¿En qué manos prefiere dejar esa estabilidad: en las del abogado de Saab o en las de alguien con trayectoria?",
+       pregunta:"¿Qué mensaje envía al mundo un presidente que fue el abogado del testaferro de Maduro?"},
+      {num:"⚡",anio:"Estilo de campaña",titulo:"Sus acusaciones sin prueba generan incertidumbre institucional",
+       relato:"Acusar al presidente de contratar un francotirador y de ser «jefe de banda criminal» sin pruebas ante la Fiscalía revela un estilo de gobierno por declaración que destruye instituciones.",
+       guion:"Los mercados no invierten donde los candidatos fabrican crisis institucionales. Cada acusación sin prueba es un punto menos de confianza en el Estado colombiano.",
+       pregunta:"¿En qué tipo de entorno institucional puede florecer un negocio formal si el presidente gobernará por escándalo?"},
+      {num:"🤔",anio:"Sin experiencia",titulo:"Cero gestión pública verificable — riesgo para políticas de competitividad",
+       relato:"El desempleo más bajo del siglo (9,2%) y récords de producción agrícola son resultado de políticas sostenidas. Cambiarlas por improvisación tiene costo económico real.",
+       guion:"9,2% de desempleo no llega solo. Es el resultado de decisiones sostenidas de política económica. Apostarlo a alguien sin un día de gestión pública es un riesgo que el sector productivo no puede pagar.",
+       pregunta:"¿Puede un empresario construir un plan de negocio a 5 años con un presidente que gobierna por improvisation?"},
+    ]
+  },
+  {
+    id:"lgbtiq",label:"🏳️‍🌈 LGBTIQ+",
+    dark:"#6B1F7E",bg:"rgba(107,31,126,0.12)",border:"rgba(180,90,210,0.35)",guionBorder:"#B45AD2",badgeBg:"rgba(107,31,126,0.2)",badgeColor:"#CFA0E0",pregBg:"rgba(107,31,126,0.08)",pregBorder:"rgba(107,31,126,0.25)",instrBg:"rgba(107,31,126,0.06)",instrBorder:"rgba(107,31,126,0.2)",
+    titulo:"Comunidad LGBTIQ+ y personas diversas",
+    herida:"Su discurso de masculinidad toxica y sexualización como estrategia política normaliza un ambiente hostil para todas las identidades que no encajan en su modelo de virilidad dominante.",
+    hitos:[
+      {num:"🚩",anio:"Estrategia documentada",titulo:"Usa la masculinidad agresiva y sexualizada como arma política consciente",
+       relato:"Analistas documentaron que De la Espriella presenta el feminismo y la igualdad de género como amenazas, construyendo su identidad política sobre la virilidad dominante y la provocación sexual.",
+       guion:"Cuando un candidato construye su marca en ser el hombre más macho y más amenazante, los primeros afectados son quienes no encajan en ese molde. Eso no es casualidad — es diseño.",
+       pregunta:"¿Qué espacio hay para la diversidad en un proyecto político que se define por la masculinidad tóxica?"},
+      {num:"📢",anio:"Sin postura",titulo:"Nunca ha mencionado derechos LGBTIQ+ en su plataforma — el silencio también es una posición",
+       relato:"En todos sus pronunciamientos públicos y campaña electoral, no existe registro de postura sobre derechos de la comunidad diversa, uniones civiles ni protección contra discriminación.",
+       guion:"El silencio de un candidato sobre tus derechos no es neutralidad — es una señal de que no existes en su proyecto político. Y lo que no existe no se protege.",
+       pregunta:"¿Cuándo fue la última vez que Abelardo de la Espriella mencionó los derechos de la comunidad LGBTIQ+?"},
+      {num:"🌐",anio:"Bodegas digitales",titulo:"Su red de bots ha atacado contenido de diversidad y figuras progresistas",
+       relato:"La misma maquinaria de 2.300 cuentas falsas que lo promueve ha atacado a figuras progresistas, generando un ecosistema digital hostil hacia voces de la diversidad.",
+       guion:"Antes de ser presidente, su campaña ya produce hostilidad digital contra la diversidad. La maquinaria que usó para llegar es la misma que usaría para gobernar.",
+       pregunta:"¿Puede confiar en un presidente cuya campaña ya demostró su postura atacando lo que tú representas?"},
+    ]
+  },
+  {
+    id:"universitarios",label:"🎓 Universitarios",
+    dark:"#0E5C5C",bg:"rgba(14,92,92,0.12)",border:"rgba(40,160,160,0.35)",guionBorder:"#28A0A0",badgeBg:"rgba(14,92,92,0.2)",badgeColor:"#7DCFCF",pregBg:"rgba(14,92,92,0.08)",pregBorder:"rgba(14,92,92,0.25)",instrBg:"rgba(14,92,92,0.06)",instrBorder:"rgba(14,92,92,0.2)",
+    titulo:"Estudiantes universitarios y comunidad académica",
+    herida:"Han visto de cerca cómo funciona el acoso judicial a periodistas y el uso de bots para falsificar el debate público. Son la generación más informada — y la que menos puede permitirse dejarse engañar.",
+    hitos:[
+      {num:"📚",anio:"Comparación verificable",titulo:"Este gobierno: 983.000 formados en IA. Abelardo: ningún logro en educación",
+       relato:"El Gobierno del Cambio invirtió $931.000 millones en IA y formó a 983.000 personas en habilidades digitales. La propuesta educativa de Abelardo no existe como documento verificable.",
+       guion:"983.000 colombianos formados en la economía del siglo XXI frente a cero precedentes de política educativa del candidato. Los números no discuten.",
+       pregunta:"¿Qué evidencia tienes de que Abelardo tiene un proyecto real para la educación superior en Colombia?"},
+      {num:"🔬",anio:"Desinformación",titulo:"Fabricar el «Petrouribismo» es manipulación del debate democrático que afecta a la academia",
+       relato:"Promover narrativas falsas sobre alianzas que no existen para polarizar al electorado contamina el debate público con mentiras estratégicas — exactamente lo contrario al pensamiento crítico.",
+       guion:"En la universidad aprendemos a verificar, a contrastar fuentes, a no aceptar afirmaciones sin evidencia. Abelardo construyó su candidatura en lo opuesto. Eso no es accidente.",
+       pregunta:"¿Cuántas de las narrativas que la campaña de Abelardo promueve pasan el filtro de verificación básica?"},
+      {num:"🗣️",anio:"109 denuncias",titulo:"Demandar periodistas es demandar el espacio donde se construye el conocimiento público",
+       relato:"109 denuncias contra periodistas en 11 años no es defensa personal — es erosión sistemática del periodismo investigativo que alimenta el debate universitario y democrático.",
+       guion:"La libertad de prensa y la libertad académica son hermanas. Lo que hace con la una, lo hará con la otra.",
+       pregunta:"¿Puede haber Universidad autónoma y pensamiento crítico libre bajo un gobierno que usa los juzgados para silenciar a sus críticos?"},
+    ]
+  },
+];
+
+function render(){
+  const tabsEl = document.getElementById('tabs');
+  const panelsEl = document.getElementById('panels');
+  AUD.forEach((a,i)=>{
+    // Tab
+    const btn = document.createElement('button');
+    btn.className='tab-btn'+(i===0?' active':'');
+    btn.textContent=a.label;
+    btn.dataset.idx=i;
+    btn.onclick=()=>{
+      document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.panel').forEach(p=>p.classList.remove('visible'));
+      document.getElementById('panel-'+i).classList.add('visible');
+    };
+    tabsEl.appendChild(btn);
+    // Panel
+    const panel = document.createElement('div');
+    panel.className='panel'+(i===0?' visible':'');
+    panel.id='panel-'+i;
+    let hitosHTML = a.hitos.map(h=>`
+      <div class="hito">
+        <div class="hito-head">
+          <div class="hito-badge" style="background:${a.badgeBg};color:${a.badgeColor}">${h.num}</div>
+          <div class="hito-meta">
+            <div class="hito-titulo">${h.titulo}</div>
+            <div class="hito-anio">${h.anio}</div>
+          </div>
+        </div>
+        <div class="hito-body">
+          <div class="hito-relato">${h.relato}</div>
+          <div class="hito-guion" style="background:rgba(200,64,29,0.06);border-color:${a.guionBorder};color:${a.badgeColor}">💬 ${h.guion}</div>
+          <div class="hito-preg" style="background:${a.pregBg};border-color:${a.pregBorder}">
+            <strong style="color:${a.badgeColor}">Pregunta mayéutica</strong>
+            <span style="color:rgba(249,248,255,0.8)">${h.pregunta}</span>
+          </div>
+        </div>
+      </div>`).join('');
+    panel.innerHTML=`
+      <div class="aud-header" style="background:${a.bg};border-color:${a.border}">
+        <div class="aud-eyebrow" style="color:${a.badgeColor}">Audiencia · ${a.label}</div>
+        <div class="aud-title">${a.titulo}</div>
+        <div class="aud-herida">${a.herida}</div>
+      </div>
+      <div class="hitos">${hitosHTML}</div>
+      <div class="instruccion" style="background:${a.instrBg};border-color:${a.instrBorder}">
+        <div class="inst-label" style="color:${a.badgeColor}">🧭 Cómo usar estos argumentos</div>
+        <div class="inst-body" style="color:rgba(249,248,255,0.75)">Empieza siempre por la pregunta que más conecte con la experiencia vivida de tu interlocutor. Escucha primero — deja que lleguen solos a la conclusión. Los datos son el respaldo, no el punto de partida. El punto de partida es su historia.</div>
+      </div>`;
+    panelsEl.appendChild(panel);
+  });
+}
+render();
+</script>
+</body>
+</html>
